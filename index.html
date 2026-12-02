@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachts-Vinaigrettes</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, persönlich, ruhig, wie ein Geschenkanhänger von Hand beschriftet.
+   IDEA: ein Küchentisch an Weihnachten, zwei Fläschchen mit Anhänger an Kordel.
+   PICTURE: zwei gezeichnete Flaschen (später Fotos), groß, antippbar.
+   COLOUR and TYPE: Papierweiß, Tannengrün als Fläche, Beerenrot als einziger Akzent; Caveat für Handschrift, Source Sans 3 für Text.
+   LAYOUT: eine Spalte fürs Handy, Flaschen nebeneinander, darunter Bewertung, dann das Rätsel. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#13201a);--ink:light-dark(#1d2a23,#ecefe9);--soft:light-dark(#5b675f,#aab5ad);
+  --tanne:light-dark(#1f4535,#0d1712);--tanne-ink:#f3f1ea;--rot:light-dark(#b0232f,#e0505b);
+  --linie:light-dark(#dcd8cf,#2c3b33);--karte:light-dark(#ffffff,#1a2a22);--gold:#c99a2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(5vw,18px)}
+header{background:var(--tanne);color:var(--tanne-ink);padding:34px 0 30px;position:relative;overflow:hidden}
+header h1{margin:0;font-size:clamp(42px,11vw,58px);line-height:1;font-weight:700}
+header p{margin:12px 0 0;max-width:34em;color:#d9dfd6}
+header .sig{display:block;margin-top:8px;font-size:26px;color:#f3f1ea}
+.zweig{position:absolute;right:-30px;top:-28px;width:140px;opacity:.75;pointer-events:none}
+section{padding:30px 0}
+h2{font-size:clamp(30px,8vw,38px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.leise{color:var(--soft);margin:0 0 18px}
+.flaschen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flasche{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:14px}
+.flasche:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.flasche .bild{display:block;aspect-ratio:3/4;border-radius:14px;background:var(--karte);border:1px solid var(--linie);overflow:hidden;transition:transform .25s}
+.flasche:hover .bild{transform:translateY(-3px)}
+.flasche img,.flasche svg{width:100%;height:100%;object-fit:cover;display:block}
+.flasche .name{display:block;font-size:27px;line-height:1.1;margin-top:10px}
+.flasche .kurz{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.flasche .mehr{display:inline-block;margin-top:6px;font-size:15px;color:var(--rot);font-weight:600}
+.bew{border-top:1px solid var(--linie);padding:16px 0}
+.bew:last-of-type{border-bottom:1px solid var(--linie)}
+.bew h3{margin:0 0 4px;font-size:26px;line-height:1.1}
+.sterne{display:flex;gap:2px}
+.sterne button{width:46px;height:46px;border:0;background:none;padding:4px;cursor:pointer;color:var(--linie)}
+.sterne button svg{width:100%;height:100%;fill:currentColor}
+.sterne button.an{color:var(--gold)}
+.bew .zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--linie);border-radius:8px;background:var(--karte);color:var(--ink);flex:1 1 160px;min-height:44px}
+.knopf{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--tanne);color:var(--tanne-ink);cursor:pointer}
+:root:not([data-theme=light]) .knopf:not(.hell){background:light-dark(var(--tanne),#2f6a50)}
+.knopf:disabled{opacity:.45;cursor:default}
+.knopf.hell{background:none;color:var(--ink);border:1px solid var(--linie)}
+.danke{color:var(--soft);font-size:15px;margin:6px 0 0}
+.raetsel{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:20px}
+.schloss{display:flex;gap:6px;margin-bottom:14px}
+.schloss span{flex:1;height:6px;border-radius:3px;background:var(--linie)}
+.schloss span.ok{background:var(--rot)}
+.frage{font-size:19px;font-weight:600;margin:0 0 12px}
+.antworten{display:grid;gap:8px}
+.antworten button{font:inherit;text-align:left;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--linie);background:var(--bg);color:var(--ink);cursor:pointer}
+.antworten button.falsch{border-color:var(--rot);animation:wackel .3s}
+@keyframes wackel{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hinweis{min-height:1.5em;color:var(--rot);font-size:15px;margin:10px 0 0}
+.rezept h3{font-size:28px;margin:22px 0 4px;line-height:1.1}
+.rezept ul,.rezept ol{padding-left:1.2em;margin:6px 0}
+.rezept li{margin:3px 0}
+.zurueck{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--tanne-ink)}
+.detail-kopf{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:end;margin-top:8px}
+.detail-kopf .bild{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--karte)}
+.detail-kopf .bild svg,.detail-kopf .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.gerichte{list-style:none;padding:0;margin:0}
+.gerichte li{padding:14px 0;border-bottom:1px solid var(--linie)}
+.gerichte li:first-child{border-top:1px solid var(--linie)}
+.gerichte strong{display:block;font-size:18px}
+.gerichte span{color:var(--soft)}
+.notiz{font-size:14px;color:var(--soft);margin-top:18px}
+footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- STARTSEITE -->
+<main id="start">
+  <header>
+    <svg class="zweig" viewBox="0 0 150 120" aria-hidden="true"><g stroke="#6f9a7f" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M150 10 C110 30 70 50 20 100"/><path id="nadel" d="M0 0 l-14 -6 M0 0 l-6 14"/></g><g stroke="#6f9a7f" stroke-width="2.2" stroke-linecap="round"><use href="#nadel" x="135" y="18"/><use href="#nadel" x="120" y="26"/><use href="#nadel" x="104" y="35"/><use href="#nadel" x="88" y="45"/><use href="#nadel" x="72" y="56"/><use href="#nadel" x="56" y="68"/><use href="#nadel" x="40" y="81"/></g><circle cx="98" cy="58" r="7" fill="#b0232f"/><circle cx="108" cy="64" r="6" fill="#b0232f"/></svg>
+    <div class="wrap">
+      <h1 class="hand" id="g-titel"></h1>
+      <p id="g-text"></p>
+      <span class="sig hand" id="g-sig"></span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section aria-labelledby="h-fl">
+      <h2 class="hand" id="h-fl">Die zwei Fläschchen</h2>
+      <p class="leise">Tippt auf eins, um zu sehen, wozu es passt.</p>
+      <div class="flaschen" id="flaschen"></div>
+    </section>
+
+    <section aria-labelledby="h-bew">
+      <h2 class="hand" id="h-bew">Wie schmeckt’s euch?</h2>
+      <p class="leise">Ein bis fünf Sterne, ganz ehrlich. Ich freu mich über jede Rückmeldung.</p>
+      <div id="bewertungen"></div>
+    </section>
+
+    <section aria-labelledby="h-rz">
+      <h2 class="hand" id="h-rz">Das Rezept</h2>
+      <p class="leise">Wer es nachmachen will, muss erst fünf Fragen richtig beantworten.</p>
+      <div class="raetsel" id="raetsel"></div>
+      <div class="rezept" id="rezepte" hidden></div>
+    </section>
+  </div>
+</main>
+
+<!-- DETAILANSICHT -->
+<main id="detail" hidden>
+  <header>
+    <div class="wrap">
+      <a class="zurueck" href="#start">← Zurück</a>
+      <div class="detail-kopf">
+        <div class="bild" id="d-bild"></div>
+        <div><h1 class="hand" id="d-name"></h1></div>
+      </div>
+      <p id="d-beschreibung"></p>
+    </div>
+  </header>
+  <div class="wrap">
+    <section>
+      <h2 class="hand">Passt gut zu</h2>
+      <ul class="gerichte" id="d-gerichte"></ul>
+      <p class="notiz" id="d-halt"></p>
+      <p><a class="knopf hell" style="display:inline-flex;align-items:center;text-decoration:none" href="#start">Zurück zur Übersicht</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>Mit Liebe gemacht · Weihnachten 2026</footer>
+
+<script src="inhalt.js"></script>
+<script>
+{
+const I = window.INHALT;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const speicher = {
+  hol(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  setz(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+// Gezeichnete Flasche, solange es kein Foto gibt
+function flascheSVG(farbe, n){
+  return `<svg viewBox="0 0 120 160" role="img" aria-label="Fläschchen">
+    <rect width="120" height="160" fill="var(--karte)"/>
+    <ellipse cx="60" cy="150" rx="34" ry="5" fill="#000" opacity=".08"/>
+    <path d="M52 22h16v22c0 6 18 12 18 30v68a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V74c0-18 18-24 18-30z" fill="#fff" fill-opacity=".35" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M36 92h48v50a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4z" fill="${esc(farbe)}"/>
+    <path d="M36 80h48v12H36z" fill="${esc(farbe)}" opacity=".45"/>
+    <rect x="50" y="12" width="20" height="13" rx="3" fill="#b88a5a"/>
+    <path d="M52 30c-12 6-20 14-22 30" stroke="#b0232f" stroke-width="1.6" fill="none"/>
+    <g transform="rotate(-12 26 72)"><rect x="12" y="60" width="30" height="22" rx="3" fill="#f6f1e4" stroke="#b88a5a"/><circle cx="17" cy="71" r="2" fill="#b88a5a"/>
+    <text x="30" y="76" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#1d2a23">${n}</text></g>
+    <rect x="40" y="98" width="6" height="40" rx="3" fill="#fff" opacity=".25"/>
+  </svg>`;
+}
+const bildVon = (v, i) => v.foto ? `<img src="${esc(v.foto)}" alt="${esc(v.name)}">` : flascheSVG(v.farbe, i + 1);
+
+// Gruß
+$("g-titel").textContent = I.gruss.titel;
+$("g-text").textContent = I.gruss.text;
+$("g-sig").textContent = I.gruss.unterschrift;
+
+// Flaschen
+$("flaschen").innerHTML = I.vinaigrettes.map((v, i) => `
+  <button class="flasche" data-ziel="${esc(v.id)}">
+    <span class="bild">${bildVon(v, i)}</span>
+    <span class="name hand">${esc(v.name)}</span>
+    <span class="kurz">${esc(v.kurz)}</span>
+    <span class="mehr">Wozu passt sie? →</span>
+  </button>`).join("");
+$("flaschen").addEventListener("click", e => {
+  const b = e.target.closest("[data-ziel]");
+  if (b) location.hash = b.dataset.ziel;
+});
+
+// Bewertungen
+const stern = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z"/></svg>';
+$("bewertungen").innerHTML = I.vinaigrettes.map(v => `
+  <div class="bew" data-id="${esc(v.id)}">
+    <h3 class="hand">${esc(v.name)}</h3>
+    <div class="sterne" role="radiogroup" aria-label="Bewertung für ${esc(v.name)}">
+      ${[1,2,3,4,5].map(n => `<button role="radio" aria-checked="false" aria-label="${n} von 5 Sternen" data-n="${n}">${stern}</button>`).join("")}
+    </div>
+    <div class="zeile">
+      <input type="text" placeholder="Dein Name (freiwillig)" maxlength="40" aria-label="Dein Name">
+      <button class="knopf" disabled>Abschicken</button>
+    </div>
+    <p class="danke" aria-live="polite"></p>
+  </div>`).join("");
+
+document.querySelectorAll(".bew").forEach(box => {
+  const id = box.dataset.id, knoepfe = [...box.querySelectorAll(".sterne button")];
+  const senden = box.querySelector(".knopf"), name = box.querySelector("input"), danke = box.querySelector(".danke");
+  let wahl = 0;
+  const zeig = n => knoepfe.forEach((k, i) => { k.classList.toggle("an", i < n); k.setAttribute("aria-checked", i === n - 1); });
+  const alt = speicher.hol("bew-" + id);
+  if (alt) { wahl = alt.sterne; zeig(wahl); name.value = alt.name || ""; danke.textContent = "Danke, deine Bewertung ist angekommen. Du kannst sie jederzeit ändern."; }
+  knoepfe.forEach(k => {
+    k.addEventListener("click", () => { wahl = +k.dataset.n; zeig(wahl); senden.disabled = false; danke.textContent = ""; });
+    k.addEventListener("mouseenter", () => zeig(+k.dataset.n));
+  });
+  box.querySelector(".sterne").addEventListener("mouseleave", () => zeig(wahl));
+  senden.addEventListener("click", async () => {
+    if (!wahl) return;
+    senden.disabled = true;
+    const eintrag = { vinaigrette: id, sterne: wahl, name: name.value.trim(), zeit: new Date().toISOString() };
+    speicher.setz("bew-" + id, eintrag);
+    if (I.bewertungenUrl) {
+      try { await fetch(I.bewertungenUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(eintrag) }); }
+      catch (e) { danke.textContent = "Das hat gerade nicht geklappt. Versuch es bitte gleich nochmal."; senden.disabled = false; return; }
+    }
+    danke.textContent = `Danke! ${wahl} von 5 Sternen ist angekommen.`;
+  });
+});
+
+// Rätsel
+const F = I.fragen;
+let schritt = 0;
+function zeigRezepte(){
+  $("raetsel").hidden = true;
+  const r = $("rezepte"); r.hidden = false;
+  r.innerHTML = `<p class="leise">Alle fünf richtig. Hier sind die Rezepte, viel Spaß beim Nachmachen!</p>` +
+    I.vinaigrettes.map(v => `
+      <h3 class="hand">${esc(v.name)}</h3>
+      <p class="leise" style="margin:0">${esc(v.rezept.menge)}</p>
+      <ul>${v.rezept.zutaten.map(z => `<li>${esc(z)}</li>`).join("")}</ul>
+      <ol>${v.rezept.schritte.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`).join("");
+}
+function zeigFrage(){
+  if (schritt >= F.length) { speicher.setz("rezept-frei", true); zeigRezepte(); return; }
+  const f = F[schritt];
+  $("raetsel").innerHTML = `
+    <div class="schloss" aria-label="${schritt} von ${F.length} richtig">${F.map((_, i) => `<span class="${i < schritt ? "ok" : ""}"></span>`).join("")}</div>
+    <p class="leise" style="margin:0 0 4px">Frage ${schritt + 1} von ${F.length}</p>
+    <p class="frage">${esc(f.frage)}</p>
+    <div class="antworten">${f.antworten.map((a, i) => `<button data-i="${i}">${esc(a)}</button>`).join("")}</div>
+    <p class="hinweis" aria-live="polite"></p>`;
+}
+$("raetsel").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]");
+  if (!b) return;
+  if (+b.dataset.i === F[schritt].richtig) { schritt++; zeigFrage(); }
+  else {
+    b.classList.remove("falsch"); void b.offsetWidth; b.classList.add("falsch");
+    $("raetsel").querySelector(".hinweis").textContent = "Leider nicht. Versuch’s nochmal!";
+  }
+});
+speicher.hol("rezept-frei") ? zeigRezepte() : zeigFrage();
+
+// Detailansicht über #flasche-1 / #flasche-2
+function route(){
+  const i = I.vinaigrettes.findIndex(v => "#" + v.id === location.hash);
+  $("start").hidden = i >= 0; $("detail").hidden = i < 0;
+  if (i < 0) return;
+  const v = I.vinaigrettes[i];
+  $("d-bild").innerHTML = bildVon(v, i);
+  $("d-name").textContent = v.name;
+  $("d-beschreibung").textContent = v.beschreibung;
+  $("d-gerichte").innerHTML = v.gerichte.map(g => `<li><strong>${esc(g.name)}</strong><span>${esc(g.text)}</span></li>`).join("");
+  $("d-halt").textContent = v.haltbarkeit;
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
