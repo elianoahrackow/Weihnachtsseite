@@ -33,9 +33,9 @@ section{padding:30px 0}
 h2{font-size:clamp(30px,8vw,38px);line-height:1.05;margin:0 0 6px;font-weight:700}
 .leise{color:var(--soft);margin:0 0 18px}
 .flaschen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.flasche{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:14px}
+.flasche{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:14px}
 .flasche:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
-.flasche .bild{display:block;aspect-ratio:3/4;border-radius:14px;background:var(--karte);border:1px solid var(--linie);overflow:hidden;transition:transform .25s}
+.flasche .bild{display:block;width:100%;aspect-ratio:3/4;border-radius:14px;background:var(--karte);border:1px solid var(--linie);overflow:hidden;transition:transform .25s}
 .flasche:hover .bild{transform:translateY(-3px)}
 .flasche img,.flasche svg{width:100%;height:100%;object-fit:cover;display:block}
 .flasche .name{display:block;font-size:27px;line-height:1.1;margin-top:10px}
