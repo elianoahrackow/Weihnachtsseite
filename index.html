@@ -55,19 +55,10 @@ input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid 
 .knopf:disabled{opacity:.45;cursor:default}
 .knopf.hell{background:none;color:var(--ink);border:1px solid var(--linie)}
 .danke{color:var(--soft);font-size:15px;margin:6px 0 0}
-.raetsel{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:20px}
-.schloss{display:flex;gap:6px;margin-bottom:14px}
-.schloss span{flex:1;height:6px;border-radius:3px;background:var(--linie)}
-.schloss span.ok{background:var(--rot)}
-.frage{font-size:19px;font-weight:600;margin:0 0 12px}
-.antworten{display:grid;gap:8px}
-.antworten button{font:inherit;text-align:left;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--linie);background:var(--bg);color:var(--ink);cursor:pointer}
-.antworten button.falsch{border-color:var(--rot);animation:wackel .3s}
-@keyframes wackel{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.hinweis{min-height:1.5em;color:var(--rot);font-size:15px;margin:10px 0 0}
-.rezept h3{font-size:28px;margin:22px 0 4px;line-height:1.1}
-.rezept ul,.rezept ol{padding-left:1.2em;margin:6px 0}
-.rezept li{margin:3px 0}
+.zutaten h3{font-size:26px;line-height:1.1;margin:0 0 4px}
+.zutaten div{padding:14px 0;border-top:1px solid var(--linie)}
+.zutaten div:last-child{border-bottom:1px solid var(--linie)}
+.liste{margin:0}
 .zurueck{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--tanne-ink)}
 .detail-kopf{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:end;margin-top:8px}
 .detail-kopf .bild{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--karte)}
@@ -110,10 +101,9 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
     </section>
 
     <section aria-labelledby="h-rz">
-      <h2 class="hand" id="h-rz">Das Rezept</h2>
-      <p class="leise">Wer es nachmachen will, muss erst fünf Fragen richtig beantworten.</p>
-      <div class="raetsel" id="raetsel"></div>
-      <div class="rezept" id="rezepte" hidden></div>
+      <h2 class="hand" id="h-rz">Was drin ist</h2>
+      <p class="leise">Alles selbst angerührt. Wer etwas nicht verträgt, schaut hier kurz nach.</p>
+      <div class="zutaten" id="zutaten"></div>
     </section>
   </div>
 </main>
@@ -134,6 +124,8 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;text-align:center}
     <section>
       <h2 class="hand">Passt gut zu</h2>
       <ul class="gerichte" id="d-gerichte"></ul>
+      <h2 class="hand" style="margin-top:28px">Was drin ist</h2>
+      <p class="liste" id="d-zutaten"></p>
       <p class="notiz" id="d-halt"></p>
       <p><a class="knopf hell" style="display:inline-flex;align-items:center;text-decoration:none" href="#start">Zurück zur Übersicht</a></p>
     </section>
@@ -228,39 +220,10 @@ document.querySelectorAll(".bew").forEach(box => {
   });
 });
 
-// Rätsel
-const F = I.fragen;
-let schritt = 0;
-function zeigRezepte(){
-  $("raetsel").hidden = true;
-  const r = $("rezepte"); r.hidden = false;
-  r.innerHTML = `<p class="leise">Alle fünf richtig. Hier sind die Rezepte, viel Spaß beim Nachmachen!</p>` +
-    I.vinaigrettes.map(v => `
-      <h3 class="hand">${esc(v.name)}</h3>
-      <p class="leise" style="margin:0">${esc(v.rezept.menge)}</p>
-      <ul>${v.rezept.zutaten.map(z => `<li>${esc(z)}</li>`).join("")}</ul>
-      <ol>${v.rezept.schritte.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`).join("");
-}
-function zeigFrage(){
-  if (schritt >= F.length) { speicher.setz("rezept-frei", true); zeigRezepte(); return; }
-  const f = F[schritt];
-  $("raetsel").innerHTML = `
-    <div class="schloss" aria-label="${schritt} von ${F.length} richtig">${F.map((_, i) => `<span class="${i < schritt ? "ok" : ""}"></span>`).join("")}</div>
-    <p class="leise" style="margin:0 0 4px">Frage ${schritt + 1} von ${F.length}</p>
-    <p class="frage">${esc(f.frage)}</p>
-    <div class="antworten">${f.antworten.map((a, i) => `<button data-i="${i}">${esc(a)}</button>`).join("")}</div>
-    <p class="hinweis" aria-live="polite"></p>`;
-}
-$("raetsel").addEventListener("click", e => {
-  const b = e.target.closest("[data-i]");
-  if (!b) return;
-  if (+b.dataset.i === F[schritt].richtig) { schritt++; zeigFrage(); }
-  else {
-    b.classList.remove("falsch"); void b.offsetWidth; b.classList.add("falsch");
-    $("raetsel").querySelector(".hinweis").textContent = "Leider nicht. Versuch’s nochmal!";
-  }
-});
-speicher.hol("rezept-frei") ? zeigRezepte() : zeigFrage();
+// Zutaten
+const zutatenText = v => v.zutaten.join(", ");
+$("zutaten").innerHTML = I.vinaigrettes.map(v => `
+  <div><h3 class="hand">${esc(v.name)}</h3><p class="liste">${esc(zutatenText(v))}</p></div>`).join("");
 
 // Detailansicht über #flasche-1 / #flasche-2
 function route(){
@@ -272,6 +235,7 @@ function route(){
   $("d-name").textContent = v.name;
   $("d-beschreibung").textContent = v.beschreibung;
   $("d-gerichte").innerHTML = v.gerichte.map(g => `<li><strong>${esc(g.name)}</strong><span>${esc(g.text)}</span></li>`).join("");
+  $("d-zutaten").textContent = zutatenText(v);
   $("d-halt").textContent = v.haltbarkeit;
   window.scrollTo(0, 0);
 }

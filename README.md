@@ -3,9 +3,8 @@
 Kleine, statische Seite (keine Abhängigkeiten, kein Build).
 
 - `index.html` – Seite und Design
-- `inhalt.js` – **alle Texte**: Namen, Gerichte, Rezepte, die fünf Fragen
+- `inhalt.js` – **alle Texte**: Namen, Gerichte, Zutaten, Flaschenfarben
 - `apps-script.gs` – optional, speichert Bewertungen in einer Google-Tabelle
-- `bilder/` – hier die echten Fotos ablegen und in `inhalt.js` bei `foto` eintragen
 
 ## Bewertungen in eine Google-Tabelle schreiben
 
@@ -16,6 +15,3 @@ Kleine, statische Seite (keine Abhängigkeiten, kein Build).
 
 Jede Bewertung landet dann als neue Zeile in der Tabelle (Zeit, Vinaigrette, Sterne, Name).
 Ohne URL funktioniert die Seite trotzdem, die Bewertung bleibt dann nur im Browser der Person.
-
-## Hinweis zum Rätsel
-Die Antworten stehen im Quelltext. Für die Familie reicht das; wirklich geheim ist es nicht.
